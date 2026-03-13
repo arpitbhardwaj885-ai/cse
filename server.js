@@ -7,6 +7,8 @@ const mongoose = require("mongoose");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
+const fs = require("fs"); 
+const path = require("path");
 
 const app = express();
 app.use(cors());
@@ -202,7 +204,12 @@ app.post("/api/discussions/:id/reply", authMiddleware, async (req, res) => {
 // ===== HEALTH =====
 app.get("/api/health", (req, res) => res.json({ status: "ok", app: "LPU Career Navigator" }));
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+const index = fs.readFileSync("index.html"); 
+
+app.get('/', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'index.html'));
+}); 
+
+app.listen(3000, () => console.log(`🚀 Server running`));
 
 module.exports = app;
