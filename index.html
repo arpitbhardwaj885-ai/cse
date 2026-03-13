@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Navigator — LPU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">LPU<span class="logo-accent">Navigator</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#domains" class="nav-link">Domains</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#careers" class="nav-link">Careers</a>
+        <a href="#projects" class="nav-link">Projects</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <span class="theme-icon">☀</span>
+        </button>
+        <button class="btn-primary" onclick="startChat()">Start Discovery</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">✦ Powered by Claude AI</div>
+    <h1 class="hero-title">
+      Find Your Perfect<br />
+      <span class="hero-gradient">Tech Career Path</span>
+    </h1>
+    <p class="hero-sub">An AI-powered career guidance platform built exclusively for LPU students. Answer a few questions, get your personalized roadmap in seconds.</p>
+    <div class="hero-cta">
+      <button class="btn-hero" onclick="startChat()">
+        <span>Start Career Discovery</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="scrollTo('#domains')">Explore Domains</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label">Tech Domains</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Resources</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Personalized</span></div>
+    </div>
+  </section>
+
+  <!-- DOMAINS GRID -->
+  <section class="section" id="domains">
+    <div class="section-header">
+      <span class="section-tag">Explore</span>
+      <h2 class="section-title">Choose Your Domain</h2>
+      <p class="section-sub">Click any domain to view the complete roadmap and resources</p>
+    </div>
+    <div class="domains-grid" id="domainsGrid"></div>
+  </section>
+
+  <!-- ROADMAP SECTION -->
+  <section class="section" id="roadmap" style="display:none">
+    <button class="back-btn" onclick="hidRoadmap()">← Back to Domains</button>
+    <div class="roadmap-header">
+      <div class="roadmap-icon" id="roadmapIcon"></div>
+      <div>
+        <h2 class="roadmap-title" id="roadmapTitle"></h2>
+        <p class="roadmap-desc" id="roadmapDesc"></p>
+      </div>
+    </div>
+    <div class="roadmap-tabs">
+      <button class="tab-btn active" onclick="showTab('timeline')">📅 Roadmap</button>
+      <button class="tab-btn" onclick="showTab('resources')">📚 Resources</button>
+      <button class="tab-btn" onclick="showTab('careers')">💼 Careers</button>
+      <button class="tab-btn" onclick="showTab('projects')">🚀 Projects</button>
+    </div>
+    <div id="tab-timeline" class="tab-content active"></div>
+    <div id="tab-resources" class="tab-content"></div>
+    <div id="tab-careers" class="tab-content"></div>
+    <div id="tab-projects" class="tab-content"></div>
+  </section>
+
+  <!-- CHATBOT -->
+  <div class="chatbot-overlay" id="chatOverlay">
+    <div class="chatbot-modal">
+      <div class="chat-header">
+        <div class="chat-avatar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div>
+          <div class="chat-name">AI Career Advisor</div>
+          <div class="chat-status">● Online</div>
+        </div>
+        <button class="chat-close" onclick="closeChat()">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-progress">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label" id="progressLabel">Question 1 of 7</span>
+      </div>
+      <div class="chat-options" id="chatOptions"></div>
+    </div>
+  </div>
+
+  <!-- RESULT MODAL -->
+  <div class="result-overlay" id="resultOverlay" style="display:none">
+    <div class="result-modal">
+      <div class="result-confetti" id="confetti"></div>
+      <div class="result-badge">🎯 Your Match</div>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <p class="result-desc" id="resultDesc"></p>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-actions">
+        <button class="btn-hero" id="viewRoadmapBtn">View Full Roadmap →</button>
+        <button class="btn-ghost" onclick="retakeQuiz()">Retake Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERNSHIPS -->
+  <section class="section" id="internships-section">
+    <div class="section-header">
+      <span class="section-tag">Opportunities</span>
+      <h2 class="section-title">Find Internships & Jobs</h2>
+    </div>
+    <div class="internship-grid">
+      <a href="https://internshala.com" target="_blank" class="internship-card">
+        <span class="int-emoji">🏢</span><span>Internshala</span><span class="int-tag">Internships</span>
+      </a>
+      <a href="https://linkedin.com/jobs" target="_blank" class="internship-card">
+        <span class="int-emoji">💼</span><span>LinkedIn Jobs</span><span class="int-tag">Full-time</span>
+      </a>
+      <a href="https://angel.co/jobs" target="_blank" class="internship-card">
+        <span class="int-emoji">🚀</span><span>AngelList</span><span class="int-tag">Startups</span>
+      </a>
+      <a href="https://www.hackerearth.com" target="_blank" class="internship-card">
+        <span class="int-emoji">⚡</span><span>HackerEarth</span><span class="int-tag">Hackathons</span>
+      </a>
+      <a href="https://www.kaggle.com/competitions" target="_blank" class="internship-card">
+        <span class="int-emoji">📊</span><span>Kaggle</span><span class="int-tag">Competitions</span>
+      </a>
+      <a href="https://unstop.com" target="_blank" class="internship-card">
+        <span class="int-emoji">🌟</span><span>Unstop</span><span class="int-tag">Contests</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">LPU<span class="logo-accent">Navigator</span></div>
+      <p class="footer-text">AI-powered career guidance for Lovely Professional University students</p>
+      <p class="footer-copy">Built with ♥ for LPU students · © 2025</p>
+    </div>
+  </footer>
+
+  <script src="src/data/domains.js"></script>
+  <script src="src/components/chatbot/quiz.js"></script>
+  <script src="src/components/roadmap/renderer.js"></script>
+  <script src="src/components/ui/particles.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
