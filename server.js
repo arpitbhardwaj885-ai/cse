@@ -210,6 +210,26 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 }); 
 
+app.get('/renderer.js', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'renderer.js'));
+})
+
+
+app.get('/quiz.js', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'quiz.js'));
+})
+app.get('/particles.js', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'particles.js'));
+})
+
+app.get('/main.js', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'main.js'));
+})
+
+app.get('/domains.js', (req, res) => { 
+  res.sendFile(path.join(__dirname, 'domains.js'));
+})
+
 app.listen(3000, () => console.log(`🚀 Server running`));
 
 module.exports = app;
